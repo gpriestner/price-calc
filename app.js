@@ -128,7 +128,8 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => { /* offline support unavailable */ });
+      // updateViaCache: 'none' always fetches a fresh sw.js, so updates are noticed.
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { /* offline support unavailable */ });
     });
   }
 })();

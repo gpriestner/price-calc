@@ -1,5 +1,5 @@
 // Bump the version whenever any cached file changes so phones pick up the update.
-const CACHE = 'calc-prices-v2';
+const CACHE = 'calc-prices-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -29,7 +29,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    // cache: 'no-cache' makes the browser re-check with the server every time,
+    // instead of using its own HTTP cache (GitHub Pages allows 10 minutes).
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         const copy = response.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
