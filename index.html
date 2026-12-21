@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calc Prices">
+  <meta name="format-detection" content="telephone=no">
+  <title>Calc Prices</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Calc Prices</h1>
+
+    <form class="prices" id="prices" autocomplete="off" novalidate>
+      <div class="row">
+        <label for="incVat">Incl VAT</label>
+        <input id="incVat" type="text" inputmode="decimal" enterkeyhint="next" placeholder="0.00">
+      </div>
+      <div class="row">
+        <label for="exVat">Ex VAT</label>
+        <input id="exVat" type="text" inputmode="decimal" enterkeyhint="next" placeholder="0.00">
+      </div>
+      <div class="row">
+        <label for="trade">Trade Price</label>
+        <input id="trade" type="text" inputmode="decimal" enterkeyhint="next" placeholder="0.00">
+      </div>
+      <div class="row">
+        <label for="disc">Disc. Price</label>
+        <input id="disc" type="text" inputmode="decimal" enterkeyhint="done" placeholder="0.00">
+      </div>
+    </form>
+
+    <button type="button" id="clear" class="clear">Clear</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
