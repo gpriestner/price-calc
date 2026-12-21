@@ -1,5 +1,5 @@
 // Bump the version whenever any cached file changes so phones pick up the update.
-const CACHE = 'calc-prices-v1';
+const CACHE = 'calc-prices-v2';
 const ASSETS = [
   './',
   './index.html',
